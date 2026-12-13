@@ -98,13 +98,15 @@ jobs:
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
         chmod 755 gradlew
         ./gradlew licenseFdroidReleaseReport -PNDK_VERSION="$NDK_VERSION"
-        ./gradlew assembleDebug -PNDK_VERSION="$NDK_VERSION"
+        ./gradlew assembleFdroidDebug -PNDK_VERSION="$NDK_VERSION"
+    - name: List APKs
+      run: ls -R ${{ github.workspace }}/V2rayNG/app/build/outputs/apk
 
-    - name: Upload APKs
+    - name: Upload arm64 APK
       uses: actions/upload-artifact@v7
       with:
-        name: apk
-        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/**/*.apk
+        name: apk-arm64
+        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/debug/*arm64-v8a*.apk
   sign-and-release:
     needs: build
     runs-on: ubuntu-26.04
